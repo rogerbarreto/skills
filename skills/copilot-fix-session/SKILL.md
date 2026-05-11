@@ -1,6 +1,6 @@
 ---
 name: copilot-fix-session
-description: Repair a GitHub Copilot CLI session whose `events.jsonl` has an orphan `tool_use` block, which manifests as `CAPIError: 400 ... messages.<n>: tool_use ids were found without tool_result blocks immediately after: <toolCallId>`. Triggered by phrases like "fix copilot session", "copilot-fix-session <id>", "session is broken", "tool_use ids were found without tool_result", or pasting the CAPIError verbatim. Bundled PowerShell script splices three synthetic events (`tool.execution_complete` + text-only `assistant.message` + `assistant.turn_end`) immediately after the orphan `tool.execution_start` to make the rebuilt message stream Anthropic-valid. Refuses to patch when more than one orphan is found.
+description: "Repair a GitHub Copilot CLI session whose events.jsonl has an orphan tool_use block (the CAPIError 400 'tool_use ids were found without tool_result blocks immediately after: <toolCallId>' error after Ctrl+C during tool execution). Triggers on 'fix copilot session', 'copilot-fix-session <id>', 'session is broken', 'tool_use ids were found without tool_result', or a pasted CAPIError. Bundled PowerShell script splices three synthetic events (tool.execution_complete, text-only assistant.message, assistant.turn_end) immediately after the orphan tool.execution_start to make the rebuilt message stream Anthropic-valid. Refuses to patch when more than one orphan is found."
 ---
 
 # copilot-fix-session

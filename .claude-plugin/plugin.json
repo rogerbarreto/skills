@@ -1,6 +1,7 @@
 {
   "name": "rogerbarreto-skills",
   "skills": [
-    "./skills/interview"
+    "./skills/interview",
+    "./skills/copilot-fix-session"
   ]
 }

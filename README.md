@@ -51,6 +51,7 @@ See the full list in the [`skills` CLI docs](https://github.com/vercel-labs/skil
 | Skill                                          | Description                                                                                       |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | [`interview`](./skills/interview/SKILL.md)     | Get relentlessly interviewed about a plan or design until every branch of the decision tree is resolved. Persists every Q&A to a markdown log to survive context compaction, grounds questions in the existing codebase for brownfield projects, and web-searches third-party libs and external services before asking. |
+| [`copilot-fix-session`](./skills/copilot-fix-session/SKILL.md) | Repair a GitHub Copilot CLI session whose `events.jsonl` has an orphan `tool_use` (the `CAPIError: 400 ... tool_use ids were found without tool_result blocks` error after Ctrl+C during tool execution). Bundled PowerShell script splices three synthetic events to make the rebuilt message stream Anthropic-valid; refuses to patch when more than one orphan is found. |
 
 ## Adding a new skill
 
